@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      if (typeof global === 'undefined') {
+        var global = window;
+      }
+      (function () {
+        try {
+          var stored = localStorage.getItem('darkMode');
+          var isDark = stored !== null
+            ? stored === 'true'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <title>TaskFlow AI</title>
+    <meta name="description" content="An AI-powered Enterprise Project Intelligence Platform with multi-tenant SaaS capabilities, role-based access control, and smart task insights." />
+    <meta property="og:title" content="TaskFlow AI" />
+    <meta property="og:description" content="An AI-powered Enterprise Project Intelligence Platform with multi-tenant SaaS capabilities, role-based access control, and smart task insights." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

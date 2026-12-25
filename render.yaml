@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: taskflow-backend
+    env: docker
+    dockerContext: ./backend
+    dockerfilePath: Dockerfile
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        sync: false
+        placeholder: "jdbc:mysql://<host>:<port>/<dbname>?useSSL=false"
+      - key: DATABASE_USERNAME
+        sync: false
+        placeholder: "DB Username"
+      - key: DATABASE_PASSWORD
+        sync: false
+        placeholder: "DB Password"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+        placeholder: "Cloudinary Cloud Name"
+      - key: CLOUDINARY_API_KEY
+        sync: false
+        placeholder: "Cloudinary API Key"
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+        placeholder: "Cloudinary API Secret"
+      - key: GEMINI_API_KEY
+        sync: false
+        placeholder: "Gemini API Key"
+      - key: GEMINI_MODEL
+        value: "gemini-3.5-flash"
+      - key: SENDGRID_API_KEY
+        sync: false
+        placeholder: "SendGrid API Key for transactional mail"
